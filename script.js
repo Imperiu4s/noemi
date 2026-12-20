@@ -204,19 +204,10 @@
     if (parts.length || elapsed < 20000) requestAnimationFrame(fxLoop); else fxOn = false;
   }
 
-  $('#yes').addEventListener('click', () => {
-    $('.q-buttons').style.display = 'none';
-    $('#wait').classList.remove('show');
-    $('#answer').classList.add('show');
-    localStorage.setItem('noeminek-valasz', 'igen ' + new Date().toISOString());
+  function celebrate() {
     if (!fxOn) { fxOn = true; fxStart = 0; requestAnimationFrame(fxLoop); }
     for (let i = 0; i < 5; i++) setTimeout(() => firework(fx.width * (0.2 + Math.random() * 0.6), fx.height * (0.2 + Math.random() * 0.3)), i * 350);
-  });
-  $('#think').addEventListener('click', () => {
-    $('.q-buttons').style.display = 'none';
-    $('#wait').classList.add('show');
-    showLumi(1800);
-  });
+  }
 
   // ---------- Lumi letöltés (a válasz után jelenik meg) ----------
   let lumiShown = false;
@@ -225,7 +216,100 @@
     lumiShown = true;
     setTimeout(() => $('#lumi-offer').classList.add('show'), delay);
   }
-  $('#yes').addEventListener('click', () => showLumi(4500));
+
+  // ---------- A válasz: elmentjük, és megmarad frissítés után is ----------
+  // A döntés a Lumi Supabase-szerverén is eltárolódik, így bármelyik gépről megnyitva látszik.
+  // Ha a szerver épp nem érhető el, a böngésző saját tárolója is megőrzi.
+  const ANSWER_API = 'https://qdxulgccddnnerlpfcib.supabase.co/rest/v1/noemi_valasz';
+  const ANSWER_KEY = 'sb_publishable_bs-P80-B5JqdldGbJq154g_b3Ozeky0';
+  const LOCAL_ANSWER = 'noeminek-dontes';
+  const qButtons = $('#question .q-buttons');
+
+  function readLocal() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_ANSWER) || 'null'); } catch { return null; }
+  }
+  async function fetchRemote() {
+    const r = await fetch(`${ANSWER_API}?select=valasz,created_at&order=created_at.desc&limit=1`, {
+      headers: { apikey: ANSWER_KEY }, cache: 'no-store',
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const rows = await r.json();
+    return rows[0] ? { valasz: rows[0].valasz, at: rows[0].created_at } : null;
+  }
+  async function sendRemote(valasz) {
+    for (let i = 0; i < 5; i++) {
+      try {
+        const r = await fetch(ANSWER_API, {
+          method: 'POST',
+          headers: { apikey: ANSWER_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ valasz }),
+        });
+        if (r.ok) return true;
+      } catch { /* újrapróbáljuk */ }
+      await new Promise((res) => setTimeout(res, 2000 * (i + 1)));
+    }
+    return false;
+  }
+
+  function fmtWhen(iso) {
+    try {
+      return new Date(iso).toLocaleString('hu-HU', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch { return ''; }
+  }
+  function showGateAnswer(d) {
+    const el = $('#gate-answer');
+    if (!el) return;
+    $('.ga-text', el).textContent = d.valasz === 'igen' ? 'Noémi válasza: Igen ♡' : 'Noémi válasza: Még gondolkodom';
+    $('.ga-when', el).textContent = d.at ? fmtWhen(d.at) : '';
+    el.classList.add('show');
+  }
+  function showDecision(d, animate) {
+    qButtons.style.display = 'none';
+    if (d.valasz === 'igen') {
+      $('#wait').classList.remove('show');
+      $('#answer').classList.add('show');
+      showLumi(animate ? 4500 : 0);
+      if (animate) celebrate();
+    } else {
+      $('#answer').classList.remove('show');
+      $('#wait').classList.add('show');
+      showLumi(animate ? 1800 : 0);
+    }
+    showGateAnswer(d);
+  }
+  function decide(valasz) {
+    const d = { valasz, at: new Date().toISOString() };
+    localStorage.setItem(LOCAL_ANSWER, JSON.stringify(d));
+    showDecision(d, true);
+    sendRemote(valasz);
+  }
+
+  $('#yes').addEventListener('click', () => decide('igen'));
+  $('#think').addEventListener('click', () => decide('gondolkodom'));
+  // „Még gondolkodom” után később is lehet válaszolni.
+  $('#ready').addEventListener('click', () => {
+    $('#wait').classList.remove('show');
+    qButtons.style.display = '';
+  });
+  $('#gate-jump').addEventListener('click', () => {
+    $('#open').click();
+    setTimeout(() => $('#question').scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+  });
+
+  // Betöltéskor a mentett döntés visszaállítása (a szerveré az elsőbbség).
+  (async () => {
+    const local = readLocal();
+    let d = null;
+    try {
+      d = await fetchRemote();
+      // Ha nálad megvan, de a szerverre valamiért nem jutott el, most elküldjük.
+      if (!d && local) { d = local; sendRemote(local.valasz); }
+    } catch {
+      d = local;
+    }
+    if (d) showDecision(d, false);
+  })();
+
   $('#lumi-download').addEventListener('click', () => {
     $('#lumi-buttons').style.display = 'none';
     $('#lumi-yes-msg').classList.add('show');

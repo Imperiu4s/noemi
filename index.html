@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Noéminek</title>
-<link rel="stylesheet" href="style.css?v=1797633191">
+<link rel="stylesheet" href="style.css?v=1797808951">
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -21,6 +21,10 @@
     <p>Ez az oldal csak a tiéd. Én a weboldalak megírásához értek a legjobban, ezért ezzel készültem neked: egy egész oldallal, ami csak rólad és rólunk szól. És hogy ne legyen akkora egóm: Claude is segített benne. De ami itt le van írva, az mind a mi történetünk és az én érzéseim, és minden egyes szavát komolyan gondolom.</p>
     <p>Kényelmesen helyezkedj el, kb. <span id="gate-time">két óra</span> az egész, de nem kell sietned. Ha abbahagyod, legközelebb ott folytathatod.</p>
     <p class="gate-note">Nem szerettem volna elsietni a döntésemet, mert számomra nincs ennél a kérdésnél fontosabb.</p>
+    <div class="gate-answer" id="gate-answer">
+      <span class="ga-text"></span><span class="ga-when"></span>
+      <button class="ga-jump" id="gate-jump">Ugrás a válaszhoz</button>
+    </div>
     <button class="btn" id="open">Kinyitom ♡</button>
   </div>
 </section>
@@ -327,6 +331,12 @@
     </div>
 
     <div class="tl-item reveal">
+      <div class="tl-date">2026. december 20.</div>
+      <h4>Korcsolyázás</h4>
+      <p>Korcsolyázni mentünk a barátainkkal. Az elején mindketten féltünk egy kicsit, hogy milyen lesz együtt lenni a többiekkel, de végül nagyon jól kijöttünk. Két és fél óra alatt mindketten megtanultunk korcsolyázni, a társaságunk segítségével. Te még forogni is megtanultál a jégen, és csodálatos volt nézni. Rengeteget nevettem. Fogtuk egymás kezét, sokszor rám dőltél, és végig ott voltál mellettem. Azt hiszem, aznap sokkal közelebb kerültünk egymáshoz. Amikor le kellett jönnünk a jégről, mi ketten még szívesen maradtunk volna. Megkérdeztem, visszajövünk-e majd kettesben. Azt mondtad: persze. Ezt nem fogom elfelejteni.</p>
+    </div>
+
+    <div class="tl-item reveal">
       <div class="tl-date">2026. december 21.</div>
       <h4>Ma</h4>
       <p>A születésnapom. És a nap, amikor a kezedbe adom ezt az oldalt. Minden, ami eddig történt velünk, ide vezetett.</p>
@@ -407,6 +417,9 @@
 
     <h3>December 4.</h3>
     <p>TikTokon azt írtam neki: „baba megéheztem és szeretnélek megenni”. Erre csak annyit válaszolt: „gyere”. Most már tíz perce mosolygok. Valószínűleg holnap is fogok. Ez a lány teljesen megőrjít. A legjobb értelemben.</p>
+
+    <h3>December 20., délután</h3>
+    <p>Ma korcsolyázni voltunk. Két és fél óra alatt mindketten megtanultuk, és ő még forogni is megtanult a jégen. Fogta a kezem, rám dőlt, és én egész délután mosolyogtam. Amikor el kellett jönnünk, megkérdeztem, visszamegyünk-e kettesben. Azt mondta: persze. Alig várom.</p>
 
     <h3>December 20., éjjel</h3>
     <p>Holnap van a születésnapom. Holnap odaadom neki ezt az oldalt. Nem tudok aludni. Százszor elolvastam ezt az oldalt. Kijavítottam minden elírást, amit találtam (biztosan maradt még). Izgulok, mint még soha. De közben nyugodt is vagyok. Mert tudom, hogy bármit is gondol majd róla, szeretni fogom. Ez nem függ semmitől.</p>
@@ -2254,6 +2267,8 @@
     <p>Szeretnék veled újra elmenni a Tropicariumba. Ezúttal úgy, hogy végig fogjuk egymás kezét. Megnézni a cápákat, a rájákat, a kis színes halakat. Lefotózni téged a kék fényben, és azt a képet beállítani háttérképnek.</p>
     <p>Szeretnék veled együtt játszani úgy, hogy egymás mellett ülünk. Hogy amikor elraksz, ne csak írni tudjam, hogy „szepen elraktal”, hanem odahajolni, és megpuszilni az arcodat, mert annyira büszke vagyok rád.</p>
 
+    <p>És vissza szeretnék menni veled korcsolyázni, ahogy megbeszéltük. Kettesben. Hogy most ne kelljen sietni sehova, és csak nézhessem, ahogy forogsz a jégen.</p>
+
     <h3>A tavasz</h3>
     <p>Tavasszal szeretnék veled kirándulni. Valahova, ahol fák vannak, és virágok, és madarak. Ahol leülhetünk egy padra, és csak nézhetjük a világot. Ahol nincs internet, nincs telefon, nincs senki más, csak mi.</p>
     <p>Szeretném, ha együtt ünnepelnénk a születésnapodat. Hogy én is csinálhassak neked valami különlegeset. Lehet, hogy nem egy ilyen oldalt, mert ezt nehéz lesz túlszárnyalni. De valamit, ami ugyanilyen szívből jön.</p>
@@ -2309,6 +2324,7 @@
     <p>Köszönöm, hogy október 13-án éjjel te is leírtad, hogy szeretsz.</p>
     <p>Köszönöm, hogy megbocsátottál, amikor hibáztam. Nem egyszer.</p>
     <p>Köszönöm a több mint kétszáz órányi hívást. Minden percét.</p>
+    <p>Köszönöm a december 20-i korcsolyázást. Hogy fogtad a kezem, hogy rám dőltél, és hogy azt mondtad: persze, visszajövünk kettesben.</p>
     <p>Köszönöm a klipeket, a nevetéseket, a „moonwalkolok xdd”-t és a „JJAJJ NEEE CSAK ENGEM NEEE”-t.</p>
     <p>Köszönöm, hogy aggódsz értem. Hogy rám szólsz, ha nem eszem, ha nem alszom, ha nem öltözöm fel rendesen.</p>
     <p>Köszönöm, hogy megnyíltál nekem, amikor a legnehezebb volt.</p>
@@ -2368,9 +2384,10 @@
   </div>
   <div id="wait">
     <h3>Semmi baj, szívem. ♡</h3>
-    <p>Gondold át nyugodtan. Nem sietek sehova. Itt leszek holnap is, és holnapután is. Ez az oldal mindig itt marad, és amikor készen állsz, csak nyisd meg újra: a kérdés itt fog várni rád.</p>
+    <p>Gondold át nyugodtan. Nem sietek sehova. Itt leszek holnap is, és holnapután is. Ez az oldal mindig itt marad, és megjegyzi, hol tartunk. Amikor készen állsz, csak nyisd meg újra, és nyomd meg lent a gombot.</p>
     <p>Addig is: szeretlek. Ez nem függ semmilyen választól.</p>
     <p class="signature">Szabi ♡</p>
+    <button class="btn ghost ready" id="ready">Most már tudom a választ ♡</button>
   </div>
 
   <div id="lumi-offer">
@@ -2405,6 +2422,6 @@
 <div class="letter-modal" id="letter-modal"><div class="letter-paper"></div></div>
 <canvas id="fx"></canvas>
 <footer>Szeretettel írta neked: Szabi ♡ 2026. december 21.</footer>
-<script src="script.js?v=1797633191"></script>
+<script src="script.js?v=1797808951"></script>
 </body>
 </html>

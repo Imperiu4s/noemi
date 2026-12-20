@@ -208,6 +208,20 @@ blockquote {
 @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 #fx { position: fixed; inset: 0; z-index: 55; pointer-events: none; }
 
+/* ---------- A kérdés és a mentett döntés ---------- */
+#question { align-content: center; }
+#wait .ready { margin-top: 1.4em; }
+#gate .gate-answer {
+  display: none; margin: -10px auto 28px; max-width: 460px; padding: 14px 20px; border-radius: 18px;
+  background: rgba(241, 211, 155, .08); border: 1px solid var(--line);
+}
+#gate .gate-answer.show { display: block; }
+#gate .ga-text { display: block; font-family: var(--serif); font-size: 22px; color: var(--gold); }
+#gate .ga-when { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+#gate .ga-jump {
+  margin-top: 10px; background: none; border: 0; cursor: pointer; font: inherit; font-size: 15px;
+  color: var(--soft); text-decoration: underline; text-underline-offset: 4px;
+}
 /* ---------- Lumi letöltés (a válasz után) ---------- */
 #lumi-offer { display: none; width: 100%; max-width: 640px; margin: 4em auto 0; text-align: left; }
 #lumi-offer.show { display: block; animation: fadeUp 1.2s ease both; }
